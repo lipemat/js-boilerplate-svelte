@@ -62,6 +62,7 @@ exports[`vite config Matches snapshot during build 1`] = `
         "name": "vite-plugin-external",
         "passed": [
           {
+            "apply": "serve",
             "development": {
               "externals": {
                 "@wordpress/a11y": "window.wp?.a11y",
@@ -233,6 +234,7 @@ exports[`vite config Matches snapshot during dev 1`] = `
         "name": "vite-plugin-external",
         "passed": [
           {
+            "apply": "serve",
             "development": {
               "externals": {
                 "@wordpress/a11y": "window.wp?.a11y",

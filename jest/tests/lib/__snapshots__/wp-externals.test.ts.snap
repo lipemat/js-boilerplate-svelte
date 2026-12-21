@@ -16,6 +16,7 @@ exports[`wp-externals Helper Does not change 1`] = `
     "name": "vite-plugin-external",
     "passed": [
       {
+        "apply": "serve",
         "development": {
           "externals": {
             "@wordpress/a11y": "window.wp?.a11y",

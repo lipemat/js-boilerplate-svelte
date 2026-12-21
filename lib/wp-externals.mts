@@ -29,6 +29,7 @@ export default function wpExternals(): Plugin[] {
 		plugin,
 		PluginExternalGlobals( wpExports ),
 		PluginExternals( {
+			apply: 'serve',
 			development: {
 				externals: wpExports,
 			},
