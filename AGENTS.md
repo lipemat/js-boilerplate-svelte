@@ -52,3 +52,9 @@ that bundle a consuming WordPress project's `src/svelte-index.ts` into `dist-sve
   conditions, no inline comments, strict boolean expressions, Svelte 5 runes mode.
 - ESLint ignores all built `*.js`/`*.mjs` and `jest/fixtures|mocks` (see `eslint.config.mjs`).
 - Use `'production' === process.env.NODE_ENV` to branch build vs dev behavior (set by the CLI).
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `lipemat/the-boilerplate` (the umbrella repo, not this one), status synced to GitHub Project 19. See `.github/agents-sections/issue-tracker.md`.
