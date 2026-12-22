@@ -51,7 +51,7 @@
     "@typescript-eslint/types": "^8.64.0",
     "babel-jest": "^30.4.1",
     "babel-plugin-transform-import-meta": "^2.3.3",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.2",
     "eslint": "^9",
     "eslint-plugin-svelte": "^3.11.0",
     "loader-utils": "^3.3.1",
