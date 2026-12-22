@@ -91,3 +91,39 @@ The `dist` command generated a production ready `dist` bundle of the project.
 ### check-types
 
 The `check-types` command calls `svelte-check` to check the types in your Svelte project.
+
+### unplug
+
+The `unplug` command copies missing native packages from `.yarn/cache` to `.yarn/unplugged`, so a fresh checkout of a Yarn PnP project works without running `yarn install`. It does not access the network or change `.pnp.cjs`.
+
+The `start`, `dist` and `check-types` commands do this automatically. Projects not using Yarn PnP are not affected.
+
+Projects which call `vite` directly, such as SvelteKit, must run `unplug` first:
+
+```json
+{
+  "scripts": {
+    "dist": "lipemat-js-boilerplate-svelte unplug && vite build",
+    "start": "lipemat-js-boilerplate-svelte unplug && vite dev"
+  }
+}
+```
+
+If the `rolldown` or `lightningcss` binary for the current platform is not in `.yarn/cache`, the command prints the package name and exits with `1`. Run `yarn install` to download it.
+
+#### Cache the Linux binaries
+
+To support Linux environments such as GitHub Actions, add the following to your `.yarnrc.yml` file, run `yarn install`, and commit the new files in `.yarn/cache`:
+
+```yaml
+supportedArchitectures:
+  cpu:
+    - current
+    - x64
+  libc:
+    - current
+    - glibc
+  os:
+    - current
+    - linux
+```

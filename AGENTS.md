@@ -6,9 +6,12 @@ that bundle a consuming WordPress project's `src/svelte-index.ts` into `dist-sve
 
 ## Architecture
 
-- **CLI entry** `bin/lipemat-js-boilerplate-svelte.js` dispatches three commands:
+- **CLI entry** `bin/lipemat-js-boilerplate-svelte.js` dispatches four commands:
   `start` (dev server), `dist` (production build) — both run via `ts-node` against
-  `bin/start.mts` / `bin/dist.mts` — and `check-types` (delegates to `svelte-check`).
+  `bin/start.mts` / `bin/dist.mts` — `check-types` (delegates to `svelte-check`), and `unplug`.
+- **Yarn PnP**: `lib/unplug.mts` copies missing native packages from `.yarn/cache` to
+  `.yarn/unplugged`. Runs before every command, so the CLI must not statically import
+  anything which loads Vite.
 - **Config layering**: `start`/`dist` load `config/vite.config.mjs`, but FIRST look for a
   `vite.config.mts` in the consuming project's package directory and prefer it. Resolution
   of the consuming project uses `getPackageConfig()` from `@lipemat/js-boilerplate-shared`.
