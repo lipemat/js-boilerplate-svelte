@@ -1,8 +1,7 @@
-import {type Plugin} from 'vite';
-import {type InputOption} from 'rolldown';
+import {type Plugin, type Rolldown} from 'vite';
 import {getPackageConfig} from '@lipemat/js-boilerplate-shared/helpers/package-config.js';
 
-export type EntriesCallback = ( workingDirectory: string ) => InputOption;
+export type EntriesCallback = ( workingDirectory: string ) => Rolldown.InputOption;
 
 /**
  * Vite Plugin for custome entrypoints.
