@@ -28,7 +28,8 @@ const configEnv: ConfigEnv = {
 		}
 		await build( viteConfig );
 	} catch ( err ) {
-		return console.error( err );
+		console.error( err );
+		process.exitCode = 1;
 	}
 } )();
 
