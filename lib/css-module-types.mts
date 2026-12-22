@@ -34,6 +34,16 @@ async function getCssModuleKeys( content: string, resourcePath: string ): Promis
 }
 
 
+/**
+ * Is the file part of an installed dependency?
+ *
+ * Yarn PnP dependencies live in read-only zip archives.
+ */
+function isDependency( fileName: string ): boolean {
+	return fileName.split( /[/\\]/ ).includes( 'node_modules' );
+}
+
+
 export default function cssModuleTypes(): Plugin {
 	return {
 		name: 'lipemat:css-module-types',
@@ -44,6 +54,10 @@ export default function cssModuleTypes(): Plugin {
 				css: {
 					modules: {
 						getJSON: ( fileName, keys ): void => {
+							if ( isDependency( fileName ) ) {
+								return;
+							}
+
 							const cssModuleKeys = Object.keys( keys );
 							if ( 0 >= cssModuleKeys.length ) {
 								return;
