@@ -48,7 +48,7 @@ function getRuleSignatures( css: string ): string[] {
 	parse( css ).walkRules( rule => {
 		const declarations = rule.nodes
 			.filter( ( node ): node is Declaration => node instanceof Declaration )
-			.map( declaration => `${declaration.prop}:${declaration.value}${declaration.important ? '!important' : ''}` );
+			.map( declaration => `${declaration.prop}:${declaration.value}${( true === declaration.important ) ? '!important' : ''}` );
 		signatures.push( [ ...getAncestors( rule ), rule.selector, ...declarations ].join( ' ' ) );
 	} );
 	return signatures;
@@ -169,12 +169,18 @@ describe( 'PostCSS Modules compiled CSS: development', () => {
 
 	it.each<SelectorCase>( [
 		{selector: 'h3.title', pattern: /\.§Ⓜglobal-nested-module__form__\S+ h3\.title \{/},
-		{selector: '.b .d, .c .d', pattern: /\.§Ⓜglobal-nested-module__form__\S+ \.b \.d, \.§Ⓜglobal-nested-module__form__\S+ \.c \.d \{/},
+		{
+			selector: '.b .d, .c .d',
+			pattern: /\.§Ⓜglobal-nested-module__form__\S+ \.b \.d, \.§Ⓜglobal-nested-module__form__\S+ \.c \.d \{/,
+		},
 		{selector: '.e', pattern: /\.§Ⓜglobal-nested-module__form__\S+:hover \.e \{/},
 		{selector: '.top', pattern: /\n\.top \{/},
 		{selector: '.y', pattern: /\.§Ⓜglobal-nested-module__x__\S+ \.y \{/},
 		{selector: '.w', pattern: /\.§Ⓜglobal-nested-module__z__\S+ \.w \{/},
-		{selector: '.f', pattern: /@media \(any-hover: hover\) \{\n\t\.§Ⓜglobal-nested-module__m__\S+:hover \.f \{/},
+		{
+			selector: '.f',
+			pattern: /@media \(any-hover: hover\) \{\n\t\.§Ⓜglobal-nested-module__m__\S+:hover \.f \{/,
+		},
 		{selector: '.g', pattern: /\n\t\.§Ⓜglobal-nested-module__m__\S+ \.g \{/},
 		{selector: '.h', pattern: /\n\t\.h:hover \{/},
 	] )( 'leaves nested :global $selector unhashed', ( {pattern} ) => {
