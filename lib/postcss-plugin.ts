@@ -24,8 +24,8 @@ export default function postCssConfig(): Plugin {
 		name: 'lipemat:postcss-config',
 		enforce: 'post',
 
-		config: (): Pick<UserConfig, 'css'> => {
-			const postcssOptions = getPostCssConfig();
+		config: (): Pick<UserConfig, 'css' | 'dev'> => {
+			const {map, ...postcssOptions} = getPostCssConfig();
 			const modules: ModulesOptions = {
 				generateScopedName: getGeneratedScopedName(),
 				globalModulePaths: [
@@ -38,8 +38,16 @@ export default function postCssConfig(): Plugin {
 			return {
 				css: {
 					modules,
-					postcss: postcssOptions,
-					devSourcemap: postcssOptions.map,
+					// Vite turns `map` on when `dev.sourcemap.css` is enabled.
+					postcss: {
+						...postcssOptions,
+						map: false,
+					},
+				},
+				dev: {
+					sourcemap: {
+						css: map,
+					},
 				},
 			};
 		},

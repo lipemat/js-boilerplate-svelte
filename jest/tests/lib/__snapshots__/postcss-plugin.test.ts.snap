@@ -3,7 +3,6 @@
 exports[`postcss-plugin Does not change unexpectedly - Dev: config 1`] = `
 {
   "css": {
-    "devSourcemap": true,
     "modules": {
       "Loader": [Function],
       "generateScopedName": "§Ⓜ[name]__[local]__[contenthash:base52:2]",
@@ -13,7 +12,7 @@ exports[`postcss-plugin Does not change unexpectedly - Dev: config 1`] = `
       "localsConvention": "camelCase",
     },
     "postcss": {
-      "map": true,
+      "map": false,
       "parser": {
         "default": {
           "parse": [Function],
@@ -138,6 +137,11 @@ exports[`postcss-plugin Does not change unexpectedly - Dev: config 1`] = `
       "syntax": undefined,
     },
   },
+  "dev": {
+    "sourcemap": {
+      "css": true,
+    },
+  },
 }
 `;
 
@@ -153,7 +157,6 @@ exports[`postcss-plugin Does not change unexpectedly - Dev: plugin 1`] = `
 exports[`postcss-plugin Does not change unexpectedly - Dist: config 1`] = `
 {
   "css": {
-    "devSourcemap": false,
     "modules": {
       "Loader": [Function],
       "generateScopedName": [Function],
@@ -286,6 +289,11 @@ exports[`postcss-plugin Does not change unexpectedly - Dist: config 1`] = `
       ],
       "stringifier": undefined,
       "syntax": undefined,
+    },
+  },
+  "dev": {
+    "sourcemap": {
+      "css": false,
     },
   },
 }
